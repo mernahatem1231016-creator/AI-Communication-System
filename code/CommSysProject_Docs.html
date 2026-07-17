@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommSysProject — Deep Code Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #0d0f12;
+    --bg2:         #141720;
+    --bg3:         #1c2030;
+    --border:      #252a38;
+    --amber:       #e8a030;
+    --amber-dim:   #a06820;
+    --amber-glow:  rgba(232,160,48,0.12);
+    --green:       #3ecf8e;
+    --green-dim:   rgba(62,207,142,0.15);
+    --red:         #e85050;
+    --red-dim:     rgba(232,80,80,0.13);
+    --blue:        #5b9cf6;
+    --blue-dim:    rgba(91,156,246,0.13);
+    --purple:      #b48eff;
+    --text:        #cdd6f4;
+    --text-dim:    #7a849e;
+    --text-muted:  #4a526a;
+    --sidebar-w:   270px;
+    --radius:      6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+    display: flex;
+  }
+
+  /* ── SCROLLBAR ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber-dim); }
+
+  /* ── SIDEBAR ───────────────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 28px 0 60px;
+    z-index: 100;
+  }
+
+  .sidebar-brand {
+    padding: 0 22px 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .sidebar-brand h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .sidebar-brand p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .nav-section {
+    padding: 0 10px 6px;
+  }
+  .nav-section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 12px 4px;
+  }
+  .nav-section a {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .nav-section a:hover,
+  .nav-section a.active {
+    background: var(--amber-glow);
+    color: var(--amber);
+  }
+  .nav-section a.alert {
+    color: var(--red);
+  }
+  .nav-section a.alert:hover {
+    background: var(--red-dim);
+    color: #ff8080;
+  }
+  .nav-section a.fix {
+    color: var(--green);
+  }
+  .nav-section a.fix:hover {
+    background: var(--green-dim);
+    color: #6effc0;
+  }
+
+  /* ── MAIN CONTENT ──────────────────────────────────────── */
+  #content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 920px;
+    padding: 60px 60px 120px;
+  }
+
+  /* ── HERO ──────────────────────────────────────────────── */
+  .hero {
+    padding: 50px 0 54px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -60px; right: -60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    opacity: 0.4;
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #f0f4ff;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 640px;
+    line-height: 1.65;
+  }
+
+  /* ── SECTION ───────────────────────────────────────────── */
+  section {
+    margin-bottom: 72px;
+    scroll-margin-top: 30px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #eef2ff;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--amber);
+    margin: 36px 0 12px;
+    letter-spacing: 0.03em;
+  }
+
+  h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    margin: 24px 0 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  p { margin-bottom: 14px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── CODE ──────────────────────────────────────────────── */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    background: var(--bg3);
+    color: var(--amber);
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  pre {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber-dim);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 18px 0;
+    position: relative;
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #cdd6f4;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .kw  { color: #cba6f7; }
+  .fn  { color: #89b4fa; }
+  .str { color: #a6e3a1; }
+  .num { color: #fab387; }
+  .cmt { color: #585b70; font-style: italic; }
+  .op  { color: var(--amber); }
+  .var { color: #cdd6f4; }
+
+  /* ── ANNOTATION BLOCK ──────────────────────────────────── */
+  .annotated {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+    align-items: start;
+  }
+  .annotated pre { margin: 0; }
+  .ann-notes { padding: 4px 0; }
+  .ann-notes .ann {
+    background: var(--bg3);
+    border-left: 2px solid var(--border);
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .ann-notes .ann strong {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--blue);
+    margin-bottom: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CALLOUT BOXES ─────────────────────────────────────── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 22px 0;
+    border: 1px solid;
+  }
+  .callout-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .callout.info    { background: var(--blue-dim);  border-color: rgba(91,156,246,0.3);  }
+  .callout.info .callout-title { color: var(--blue); }
+  .callout.warning { background: var(--amber-glow); border-color: rgba(232,160,48,0.3); }
+  .callout.warning .callout-title { color: var(--amber); }
+  .callout.danger  { background: var(--red-dim);   border-color: rgba(232,80,80,0.3);   }
+  .callout.danger .callout-title { color: var(--red); }
+  .callout.success { background: var(--green-dim); border-color: rgba(62,207,142,0.3);  }
+  .callout.success .callout-title { color: var(--green); }
+  .callout p { font-size: 14.5px; line-height: 1.6; margin-bottom: 8px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ── TABLE ─────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  td:first-child {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── FORMULA ───────────────────────────────────────────── */
+  .formula {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    margin: 18px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: #eef2ff;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .formula .label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .formula .eq { color: var(--amber); }
+
+  /* ── FLOW DIAGRAM ──────────────────────────────────────── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 22px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+  .flow-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .flow-box.hl { border-color: var(--amber-dim); color: var(--amber); }
+  .flow-box.green { border-color: rgba(62,207,142,0.4); color: var(--green); }
+  .flow-box.red { border-color: rgba(232,80,80,0.4); color: var(--red); }
+  .flow-arrow {
+    color: var(--text-muted);
+    padding: 0 6px;
+    font-size: 16px;
+  }
+
+  /* ── PM SECTION special ────────────────────────────────── */
+  .pm-problem-header {
+    background: linear-gradient(135deg, rgba(232,80,80,0.1), rgba(232,160,48,0.08));
+    border: 1px solid rgba(232,80,80,0.3);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    margin: 30px 0;
+  }
+  .pm-problem-header h2 {
+    color: #ff9090;
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+
+  .fix-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 18px 0;
+    transition: border-color 0.2s;
+  }
+  .fix-card:hover { border-color: var(--green); }
+  .fix-card .fix-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .fix-card h3 {
+    margin: 0 0 10px;
+    color: #eef2ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .fix-card p {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  /* ── BADGE ─────────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 6px;
+  }
+  .badge.amber { background: rgba(232,160,48,0.2); color: var(--amber); border: 1px solid rgba(232,160,48,0.35); }
+  .badge.green { background: rgba(62,207,142,0.15); color: var(--green); border: 1px solid rgba(62,207,142,0.3); }
+  .badge.red   { background: rgba(232,80,80,0.15); color: var(--red); border: 1px solid rgba(232,80,80,0.3); }
+  .badge.blue  { background: rgba(91,156,246,0.15); color: var(--blue); border: 1px solid rgba(91,156,246,0.3); }
+  .badge.purple { background: rgba(180,142,255,0.15); color: var(--purple); border: 1px solid rgba(180,142,255,0.3); }
+
+  /* ── LIST ──────────────────────────────────────────────── */
+  ul.nice { padding-left: 0; list-style: none; margin: 12px 0; }
+  ul.nice li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  ul.nice li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber-dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── DIVIDER ───────────────────────────────────────────── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────── */
+  footer {
+    margin-top: 80px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* ── MOBILE HAMBURGER ──────────────────────────────────── */
+  #menu-toggle {
+    display: none;
+    position: fixed;
+    top: 14px; right: 14px;
+    z-index: 200;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--amber);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  @media(max-width: 860px) {
+    #menu-toggle { display: block; }
+    #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+    #sidebar.open { transform: translateX(0); }
+    #content { margin-left: 0; padding: 30px 24px 80px; }
+    .annotated { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+
+<!-- ─────────────── SIDEBAR ─────────────── -->
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <h1>CommSys<br>Project Docs</h1>
+    <p>MATLAB · Simulink · AI</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Overview</div>
+    <a href="#overview">Project Architecture</a>
+    <a href="#flow">Signal Flow</a>
+    <a href="#params">func_params.m</a>
+    <a href="#setup">run_setup.m</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Modulation Schemes</div>
+    <a href="#mod-am">AM Modulator</a>
+    <a href="#mod-dsbsc">DSB-SC Modulator</a>
+    <a href="#mod-fm">FM Modulator</a>
+    <a href="#mod-pm">PM Modulator</a>
+    <a href="#mod-ssb">SSB Modulator</a>
+    <a href="#mod-vsb">VSB Modulator</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Demodulation</div>
+    <a href="#demod-am">AM Demodulator</a>
+    <a href="#demod-fm">FM Demodulator</a>
+    <a href="#demod-pm">PM Demodulator</a>
+    <a href="#demod-ssb">SSB Demodulator</a>
+    <a href="#demod-vsb">VSB Demodulator</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Utility Functions</div>
+    <a href="#util-noise">func_add_noise</a>
+    <a href="#util-lpf">func_lowpass</a>
+    <a href="#util-normalize">func_normalize</a>
+    <a href="#util-align">func_align</a>
+    <a href="#util-metrics">func_metrics</a>
+    <a href="#util-dispatch">Dispatchers</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">AI Pipeline</div>
+    <a href="#ai-concept">AI Concept</a>
+    <a href="#ai-windows">func_make_windows</a>
+    <a href="#ai-dataset">run_generate_dataset</a>
+    <a href="#ai-train">run_train_ai</a>
+    <a href="#ai-arch">Network Architecture</a>
+    <a href="#ai-test">run_test_ai</a>
+    <a href="#ai-predict">func_predict</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">PM Problem Analysis</div>
+    <a href="#pm-problem" class="alert">⚠ Why PM AI is Worse</a>
+    <a href="#pm-root" class="alert">Root Causes</a>
+    <a href="#pm-fixes" class="fix">✦ Proposed Fixes</a>
+    <a href="#pm-code" class="fix">Fix Code Examples</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Results Viewer</div>
+    <a href="#results">run_view_results</a>
+  </div>
+</nav>
+
+<!-- ─────────────── CONTENT ─────────────── -->
+<main id="content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">// MATLAB · Neural Networks · Communication Systems</div>
+    <h1>CommSys<br><em>Project</em> Docs</h1>
+    <p>A complete line-by-line reference for every function, every formula, every design decision — and a deep analysis of why the PM AI model underperforms conventional methods.</p>
+  </div>
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <section id="overview">
+    <div class="section-label">01 — Architecture</div>
+    <h2>Project Architecture</h2>
+
+    <p>This project simulates 6 analog radio modulation schemes in MATLAB, adds channel noise (AWGN), recovers the signal using classical mathematics, and then applies a trained neural network to clean up the recovered signal further. The result: a direct comparison of traditional signal processing vs AI-enhanced demodulation.</p>
+
+    <table>
+      <thead><tr><th>Module</th><th>Files</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Root</td><td>func_params.m, run_setup.m</td><td>Configuration and path registration</td></tr>
+        <tr><td>conventional/</td><td>func_mod_*.m, func_demod_*.m, helpers</td><td>Classical modulation/demodulation chain</td></tr>
+        <tr><td>ai/</td><td>run_generate_dataset.m, run_train_ai.m, run_test_ai.m + helpers</td><td>Neural network pipeline</td></tr>
+        <tr><td>simulink/</td><td>*.slx files</td><td>Visual Simulink block diagrams of same schemes</td></tr>
+        <tr><td>results/</td><td>*.mat files</td><td>Saved simulation outputs</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead><tr><th>Scheme</th><th>What Changes</th><th>Bandwidth</th><th>Key Property</th></tr></thead>
+      <tbody>
+        <tr><td>AM</td><td>Carrier amplitude</td><td>Wide (2×fm)</td><td>Simple envelope detector</td></tr>
+        <tr><td>DSB-SC</td><td>Amplitude, no carrier</td><td>Wide (2×fm)</td><td>Power-efficient, needs coherent demod</td></tr>
+        <tr><td>FM</td><td>Carrier frequency</td><td>Wide (BW = 2(Δf+fm))</td><td>Noise-resistant by wideband design</td></tr>
+        <tr><td>PM</td><td>Carrier phase directly</td><td>Similar to FM</td><td>Phase-sensitive, wrapping issues</td></tr>
+        <tr><td>SSB</td><td>Amplitude, 1 sideband</td><td>Narrow (1×fm)</td><td>Most bandwidth-efficient</td></tr>
+        <tr><td>VSB</td><td>Amplitude + vestige</td><td>Near SSB</td><td>Practical TV/digital broadcast</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ SIGNAL FLOW ═══ -->
+  <section id="flow">
+    <div class="section-label">02 — Data Flow</div>
+    <h2>Signal Flow Through the System</h2>
+
+    <div class="flow">
+      <div class="flow-box hl">m(t)<br>Message</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">func_modulate<br>s(t)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box red">func_add_noise<br>r(t) + AWGN</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">func_demodulate<br>m̂(t) conv</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">func_make_windows<br>X [N×31]</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">Neural Net<br>m̂(t) AI</div>
+    </div>
+
+    <p>The conventional path ends at <code>func_demodulate</code>. The AI path takes that imperfect conventional output and passes it through the trained neural network to produce a cleaner signal. Both outputs are compared using <code>func_metrics</code> (MSE, correlation, output SNR).</p>
+  </section>
+
+  <!-- ═══ FUNC_PARAMS ═══ -->
+  <section id="params">
+    <div class="section-label">03 — Configuration</div>
+    <h2>func_params.m — Central Parameter Store</h2>
+
+    <p>Every file in the project calls <code>p = func_params()</code> to get its settings. This is the <em>single source of truth</em> — change a value here and every file sees it instantly.</p>
+
+    <h3>// Time &amp; Sampling</h3>
+    <pre><code><span class="kw">function</span> <span class="var">p</span> <span class="op">=</span> <span class="fn">func_params</span>()
+    <span class="var">p</span>.fs  <span class="op">=</span> <span class="num">200e3</span>;               <span class="cmt">% 200,000 Hz — samples per second</span>
+    <span class="var">p</span>.Ts  <span class="op">=</span> <span class="num">1</span> <span class="op">/</span> <span class="var">p</span>.fs;            <span class="cmt">% 5 microseconds — time between samples</span>
+    <span class="var">p</span>.T   <span class="op">=</span> <span class="num">0.02</span>;               <span class="cmt">% 20 milliseconds — total signal duration</span>
+    <span class="var">p</span>.t   <span class="op">=</span> (<span class="num">0</span><span class="op">:</span><span class="var">p</span>.Ts<span class="op">:</span><span class="var">p</span>.T<span class="op">-</span><span class="var">p</span>.Ts)<span class="op">.'</span>; <span class="cmt">% time vector [4000×1], column</span></code></pre>
+
+    <ul class="nice">
+      <li><code>p.fs = 200e3</code> — Nyquist: supports frequencies up to 100 kHz. Carrier is 20 kHz, well within range.</li>
+      <li><code>p.t = (0:p.Ts:p.T-p.Ts).'</code> — The <code>.'</code> is the transpose operator (non-conjugate). Turns a row vector into a column vector. All signal math uses column vectors.</li>
+      <li>Total samples per signal: 200,000 × 0.02 = <strong>4,000 samples</strong></li>
+    </ul>
+
+    <h3>// Signal Parameters</h3>
+    <pre><code>    <span class="var">p</span>.fm  <span class="op">=</span> <span class="num">1e3</span>;   <span class="cmt">% 1 kHz message frequency (audio tone)</span>
+    <span class="var">p</span>.fc  <span class="op">=</span> <span class="num">20e3</span>;  <span class="cmt">% 20 kHz carrier (radio wave carrier, scaled down)</span>
+    <span class="var">p</span>.Am  <span class="op">=</span> <span class="num">1.0</span>;   <span class="cmt">% message amplitude — peak value</span>
+    <span class="var">p</span>.Ac  <span class="op">=</span> <span class="num">1.0</span>;   <span class="cmt">% carrier amplitude</span>
+    <span class="var">p</span>.ka  <span class="op">=</span> <span class="num">0.7</span>;   <span class="cmt">% AM: 70% modulation depth</span>
+    <span class="var">p</span>.kf  <span class="op">=</span> <span class="num">1000</span>;  <span class="cmt">% FM: ±1000 Hz carrier shift per Volt of message</span>
+    <span class="var">p</span>.kp  <span class="op">=</span> <span class="num">2.0</span>;   <span class="cmt">% PM: ±2.0 rad carrier phase shift per Volt</span></code></pre>
+
+    <div class="callout info">
+      <div class="callout-title">Why is kp = 2.0 rad significant?</div>
+      <p>When the message amplitude reaches its peak of 1.0, the carrier phase shifts by ±2.0 radians. Since π ≈ 3.14 rad, a 2-radian shift is 64% of a half-cycle. This is large enough to cause phase wrapping problems in the demodulator — a key factor in PM's AI underperformance, discussed later.</p>
+    </div>
+
+    <h3>// AI Parameters</h3>
+    <pre><code>    <span class="var">p</span>.aiWindowLength  <span class="op">=</span> <span class="num">31</span>;         <span class="cmt">% look at 15 samples either side of target</span>
+    <span class="var">p</span>.aiNumSignals    <span class="op">=</span> <span class="num">200</span>;        <span class="cmt">% training signals per modulation scheme</span>
+    <span class="var">p</span>.aiFmRange       <span class="op">=</span> [<span class="num">500</span>, <span class="num">2000</span>]; <span class="cmt">% randomize message freq in this range</span>
+    <span class="var">p</span>.aiAmRange       <span class="op">=</span> [<span class="num">0.4</span>, <span class="num">1.0</span>]; <span class="cmt">% randomize message amplitude</span>
+    <span class="var">p</span>.aiSnrList       <span class="op">=</span> [<span class="num">0</span>,<span class="num">5</span>,<span class="num">10</span>,<span class="num">15</span>,<span class="num">20</span>]; <span class="cmt">% test SNR levels</span>
+    <span class="var">p</span>.aiTestSNR       <span class="op">=</span> <span class="num">5</span>;          <span class="cmt">% default test SNR (noisy!)</span>
+    <span class="var">p</span>.schemes <span class="op">=</span> {<span class="str">'am'</span>,<span class="str">'dsbsc'</span>,<span class="str">'fm'</span>,<span class="str">'pm'</span>,<span class="str">'ssb'</span>,<span class="str">'vsb'</span>}; <span class="cmt">% cell array of strings</span></code></pre>
+  </section>
+
+  <!-- ═══ RUN_SETUP ═══ -->
+  <section id="setup">
+    <div class="section-label">04 — Setup</div>
+    <h2>run_setup.m — Path Registration</h2>
+
+    <pre><code><span class="var">rootDir</span> <span class="op">=</span> <span class="fn">fileparts</span>(<span class="fn">mfilename</span>(<span class="str">'fullpath'</span>));
+
+<span class="fn">addpath</span>(<span class="var">rootDir</span>);
+<span class="fn">addpath</span>(<span class="fn">fullfile</span>(<span class="var">rootDir</span>, <span class="str">'conventional'</span>));
+<span class="fn">addpath</span>(<span class="fn">fullfile</span>(<span class="var">rootDir</span>, <span class="str">'ai'</span>));
+<span class="fn">addpath</span>(<span class="fn">fullfile</span>(<span class="var">rootDir</span>, <span class="str">'simulink'</span>));</code></pre>
+
+    <ul class="nice">
+      <li><code>mfilename('fullpath')</code> — returns the absolute path of the currently executing file, e.g. <code>/home/user/project/run_setup.m</code></li>
+      <li><code>fileparts(...)</code> — strips the filename, leaving just the directory path</li>
+      <li><code>addpath(...)</code> — tells MATLAB "also search this folder when you encounter an unknown function name". Without this, calling <code>func_params</code> from inside <code>ai/</code> would throw an error</li>
+      <li><code>fullfile(a, b)</code> — joins paths correctly for any OS (uses <code>/</code> on Mac/Linux, <code>\</code> on Windows)</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ═══ MODULATION ═══ -->
+  <section id="mod-am">
+    <div class="section-label">05 — Modulation</div>
+    <h2>func_mod_am.m — AM Modulator</h2>
+
+    <div class="formula">
+      <span class="label">AM Modulation Formula</span>
+      <span class="eq">s(t) = Ac × [1 + ka × m(t)] × cos(2π × fc × t)</span>
+    </div>
+
+    <pre><code><span class="kw">function</span> [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_mod_am</span>(<span class="var">m</span>, <span class="var">p</span>)
+    <span class="var">s</span>    <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> (<span class="num">1</span> <span class="op">+</span> <span class="var">p</span>.ka <span class="op">*</span> <span class="var">m</span>) <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t);
+    <span class="var">meta</span> <span class="op">=</span> <span class="fn">struct</span>(<span class="str">'scheme'</span>, <span class="str">'am'</span>);
+<span class="kw">end</span></code></pre>
+
+    <ul class="nice">
+      <li><code>p.ka * m</code> — scales the message by modulation index (0.7). If ka=1, message fully modulates carrier (100%)</li>
+      <li><code>1 + p.ka * m</code> — the <strong>envelope</strong>. The +1 ensures the carrier is always present and the envelope stays positive (avoids overmodulation distortion)</li>
+      <li><code>.*</code> — element-wise multiplication. Multiplies each time sample of the envelope with the matching sample of the carrier cosine. This is the key operation creating AM</li>
+      <li>Result: a cosine wave whose <strong>height varies slowly</strong> with the message — like a vibrating string getting louder and quieter</li>
+    </ul>
+  </section>
+
+  <section id="mod-dsbsc">
+    <h2>func_mod_dsbsc.m — DSB-SC Modulator</h2>
+
+    <div class="formula">
+      <span class="label">DSB-SC Formula — carrier suppressed</span>
+      <span class="eq">s(t) = Ac × m(t) × cos(2π × fc × t)</span>
+    </div>
+
+    <pre><code>    <span class="var">s</span> <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> <span class="var">m</span> <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t);</code></pre>
+
+    <p>The only difference from AM: no <code>(1 + ...)</code> wrapper. Without that constant 1, the carrier term disappears from the output spectrum. This is "suppressed carrier" — saves ~½ the transmit power compared to AM, but the receiver must generate its own phase-locked carrier for demodulation.</p>
+  </section>
+
+  <section id="mod-fm">
+    <h2>func_mod_fm.m — FM Modulator</h2>
+
+    <div class="formula">
+      <span class="label">FM Formula — integral of message becomes phase</span>
+      <span class="eq">s(t) = Ac × cos(2π × fc × t + 2π × kf × ∫m(τ)dτ)</span>
+    </div>
+
+    <pre><code><span class="kw">function</span> [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_mod_fm</span>(<span class="var">m</span>, <span class="var">p</span>)
+    <span class="var">intm</span> <span class="op">=</span> <span class="fn">cumtrapz</span>(<span class="var">p</span>.t, <span class="var">m</span>);   <span class="cmt">% running integral of m(t) over time</span>
+    <span class="var">s</span>    <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t <span class="op">+</span> <span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.kf<span class="op">*</span><span class="var">intm</span>);
+<span class="kw">end</span></code></pre>
+
+    <ul class="nice">
+      <li><code>cumtrapz(p.t, m)</code> — cumulative trapezoidal numerical integration. At sample k, this gives the area under m(t) from t=0 to t=k. The trapezoidal rule is more accurate than simple rectangular (Euler) integration for smooth signals</li>
+      <li>The integral-in-phase is what makes FM: the <strong>rate of phase change = instantaneous frequency</strong>. So encoding the message as a phase rate means encoding it as frequency deviation</li>
+      <li>Positive message amplitude → phase grows faster → instantaneous frequency increases. Negative → slower → lower frequency. This is FM radio in discrete math</li>
+    </ul>
+  </section>
+
+  <section id="mod-pm">
+    <h2>func_mod_pm.m — PM Modulator</h2>
+
+    <div class="formula">
+      <span class="label">PM Formula — message directly shifts phase</span>
+      <span class="eq">s(t) = Ac × cos(2π × fc × t + kp × m(t))</span>
+    </div>
+
+    <pre><code>    <span class="var">s</span> <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t <span class="op">+</span> <span class="var">p</span>.kp <span class="op">*</span> <span class="var">m</span>);</code></pre>
+
+    <p>PM and FM look similar but differ fundamentally: PM adds <code>kp × m(t)</code> directly to the phase, whereas FM adds <code>kf × ∫m(t)dt</code>. PM encodes the message in the <em>instantaneous value</em> of phase; FM encodes it in the <em>rate of change</em> of phase. Integrating a PM signal gives FM; differentiating FM gives PM.</p>
+
+    <div class="callout warning">
+      <div class="callout-title">Phase Wrapping Warning — Key to PM AI Failure</div>
+      <p>With <code>kp = 2.0 rad</code> and message amplitude up to 1.0, the phase can deviate by ±2 rad. The cosine function is periodic with period 2π ≈ 6.28. So large phase excursions create <strong>ambiguity</strong>: cosine(x) = cosine(x + 2πn). The demodulator must "unwrap" this, and errors at phase boundaries corrupt the recovered signal in ways that look completely different from simple amplitude noise.</p>
+    </div>
+  </section>
+
+  <section id="mod-ssb">
+    <h2>func_mod_ssb.m — SSB Modulator (Hilbert Transform)</h2>
+
+    <div class="formula">
+      <span class="label">SSB Upper Sideband Formula</span>
+      <span class="eq">s(t) = Ac × [m(t)·cos(2π·fc·t) − m̂(t)·sin(2π·fc·t)]</span>
+    </div>
+
+    <pre><code>    <span class="var">mh</span> <span class="op">=</span> <span class="fn">imag</span>(<span class="fn">hilbert</span>(<span class="var">m</span>));   <span class="cmt">% Hilbert transform: 90° phase shift of m(t)</span>
+
+    <span class="var">s</span> <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> (<span class="var">m</span> <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t) <span class="op">-</span> <span class="var">mh</span> <span class="op">.*</span> <span class="fn">sin</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t));</code></pre>
+
+    <ul class="nice">
+      <li><code>hilbert(m)</code> — returns a complex analytic signal. Real part = m(t). Imaginary part = Hilbert transform of m(t) = m(t) shifted 90° in phase at all frequencies simultaneously</li>
+      <li><code>imag(...)</code> — extracts just the 90°-shifted version, called m̂(t) (m-hat)</li>
+      <li>The subtraction <code>m·cos - m̂·sin</code> causes mathematical cancellation of the lower sideband. DSB-SC has two sidebands (mirrored). This formula keeps only the upper. Switching subtraction to addition keeps the lower sideband instead</li>
+    </ul>
+  </section>
+
+  <section id="mod-vsb">
+    <h2>func_mod_vsb.m — VSB Modulator (Frequency Domain)</h2>
+
+    <p>VSB = Vestigial Sideband. Keeps the full upper sideband but only a small "vestige" (remnant, 35% gain) of the lower sideband. More practical than SSB because SSB's sharp filter causes phase distortion.</p>
+
+    <pre><code>    <span class="cmt">% Step 1: DSB-SC in frequency domain</span>
+    <span class="var">s_dsb</span> <span class="op">=</span> <span class="var">p</span>.Ac <span class="op">*</span> <span class="var">m</span> <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t);
+    <span class="var">S</span>     <span class="op">=</span> <span class="fn">fftshift</span>(<span class="fn">fft</span>(<span class="var">s_dsb</span>));   <span class="cmt">% frequency domain, zero-centered</span>
+    <span class="var">f</span>     <span class="op">=</span> <span class="fn">linspace</span>(<span class="op">-</span><span class="var">p</span>.fs<span class="op">/</span><span class="num">2</span>, <span class="var">p</span>.fs<span class="op">/</span><span class="num">2</span>, <span class="var">N</span>)<span class="op">.'</span>; <span class="cmt">% frequency axis (Hz)</span>
+
+    <span class="cmt">% Step 2: Asymmetric VSB filter</span>
+    <span class="var">H</span>(<span class="var">posDominant</span>) <span class="op">=</span> <span class="num">1.0</span>;             <span class="cmt">% full upper sideband</span>
+    <span class="var">H</span>(<span class="var">posVestige</span>)  <span class="op">=</span> <span class="var">p</span>.vsbVestigateGain; <span class="cmt">% 35% of lower sideband</span>
+
+    <span class="cmt">% Step 3: Back to time domain</span>
+    <span class="var">s</span> <span class="op">=</span> <span class="fn">real</span>(<span class="fn">ifft</span>(<span class="fn">ifftshift</span>(<span class="var">S</span> <span class="op">.*</span> <span class="var">H</span>)));</code></pre>
+
+    <ul class="nice">
+      <li><code>fft()</code> — Fast Fourier Transform: converts signal from time domain to frequency domain. Now we can see which frequencies are present and at what strength</li>
+      <li><code>fftshift()</code> — rearranges FFT output so zero frequency is at center (instead of at index 1). Easier to apply symmetric filters</li>
+      <li><code>S .* H</code> — frequency-domain filtering: multiplying spectra = convolution in time. This is the asymmetric VSB shape</li>
+      <li><code>ifftshift → ifft → real()</code> — reverse the shift, transform back to time, discard floating-point imaginary rounding errors</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ═══ DEMODULATION ═══ -->
+  <section id="demod-am">
+    <div class="section-label">06 — Demodulation</div>
+    <h2>func_demod_am.m — AM Demodulator</h2>
+
+    <pre><code>    <span class="var">mixed</span>    <span class="op">=</span> <span class="num">2</span> <span class="op">*</span> <span class="var">r</span> <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t);   <span class="cmt">% multiply by 2x carrier</span>
+    <span class="var">baseband</span> <span class="op">=</span> <span class="fn">func_lowpass</span>(<span class="var">mixed</span>, <span class="var">p</span>.fs, <span class="var">p</span>.lpfCutoff); <span class="cmt">% kill 2fc term</span>
+    <span class="var">mhat</span>     <span class="op">=</span> (<span class="var">baseband</span> <span class="op">/</span> <span class="var">p</span>.Ac <span class="op">-</span> <span class="num">1</span>) <span class="op">/</span> <span class="var">p</span>.ka; <span class="cmt">% reverse AM formula algebraically</span></code></pre>
+
+    <p>The math: multiplying <code>r(t) = Ac(1+ka·m)·cos(fc·t)</code> by <code>2·cos(fc·t)</code> gives <code>Ac(1+ka·m)·[1 + cos(2fc·t)]</code>. The LPF kills the <code>cos(2fc·t)</code> term. Then algebra reverses the AM formula: divide by Ac, subtract 1, divide by ka.</p>
+  </section>
+
+  <section id="demod-fm">
+    <h2>func_demod_fm.m — FM Demodulator</h2>
+
+    <pre><code>    <span class="var">z</span>       <span class="op">=</span> <span class="fn">hilbert</span>(<span class="var">r</span>);             <span class="cmt">% analytic signal: complex envelope</span>
+    <span class="var">ph</span>      <span class="op">=</span> <span class="fn">unwrap</span>(<span class="fn">angle</span>(<span class="var">z</span>));       <span class="cmt">% instantaneous phase, phase jumps removed</span>
+    <span class="var">instFreq</span> <span class="op">=</span> [<span class="fn">diff</span>(<span class="var">ph</span>) <span class="op">./</span> <span class="fn">diff</span>(<span class="var">p</span>.t); <span class="num">0</span>] <span class="op">/</span> (<span class="num">2</span><span class="op">*</span>pi);  <span class="cmt">% d(phase)/dt in Hz</span>
+    <span class="var">mhat</span>    <span class="op">=</span> (<span class="var">instFreq</span> <span class="op">-</span> <span class="var">p</span>.fc) <span class="op">/</span> <span class="var">p</span>.kf; <span class="cmt">% remove carrier, scale</span></code></pre>
+
+    <ul class="nice">
+      <li><code>angle(z)</code> — instantaneous phase via <code>arctan(imag/real)</code>, bounded to [-π, +π]</li>
+      <li><code>unwrap()</code> — removes 2π jumps from the phase. Without it, whenever arctan wraps from +π to -π, you'd see a huge fake frequency spike</li>
+      <li><code>diff(ph) ./ diff(p.t)</code> — numerical derivative (phase change per time step) = instantaneous frequency in rad/s</li>
+      <li>Subtract carrier frequency to isolate deviation, divide by kf to recover amplitude</li>
+    </ul>
+  </section>
+
+  <section id="demod-pm">
+    <h2>func_demod_pm.m — PM Demodulator</h2>
+
+    <pre><code>    <span class="var">z</span>    <span class="op">=</span> <span class="fn">hilbert</span>(<span class="var">r</span>);
+    <span class="var">ph</span>   <span class="op">=</span> <span class="fn">unwrap</span>(<span class="fn">angle</span>(<span class="var">z</span>));
+    <span class="var">mhat</span> <span class="op">=</span> (<span class="var">ph</span> <span class="op">-</span> <span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t) <span class="op">/</span> <span class="var">p</span>.kp;  <span class="cmt">% subtract carrier phase, scale</span>
+    <span class="var">mhat</span> <span class="op">=</span> <span class="fn">func_lowpass</span>(<span class="var">mhat</span>, <span class="var">p</span>.fs, <span class="var">p</span>.lpfCutoff);
+    <span class="var">mhat</span> <span class="op">=</span> <span class="var">mhat</span> <span class="op">-</span> <span class="fn">mean</span>(<span class="var">mhat</span>);     <span class="cmt">% remove DC bias from imperfect unwrapping</span></code></pre>
+
+    <p>Similar to FM demodulation but no differentiation step needed — PM encodes message directly in phase value, so extracting phase and removing carrier phase gives message directly. The <code>mean(mhat)</code> subtraction compensates for any DC offset introduced by phase unwrapping errors.</p>
+  </section>
+
+  <section id="demod-ssb">
+    <h2>func_demod_ssb.m, func_demod_dsbsc.m, func_demod_vsb.m</h2>
+
+    <pre><code>    <span class="var">mixed</span> <span class="op">=</span> <span class="num">2</span> <span class="op">*</span> <span class="var">r</span> <span class="op">.*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">p</span>.fc<span class="op">*</span><span class="var">p</span>.t);
+    <span class="var">mhat</span>  <span class="op">=</span> <span class="fn">func_lowpass</span>(<span class="var">mixed</span>, <span class="var">p</span>.fs, <span class="var">p</span>.lpfCutoff) <span class="op">/</span> <span class="var">p</span>.Ac;</code></pre>
+
+    <p>All three amplitude-modulation schemes use the same coherent demodulation approach. The modulator shaped the spectrum differently, but the receiver does the same thing: multiply by carrier, low-pass filter, normalize. The asymmetric spectrum from VSB causes minor distortion on the vestige side, but the dominant sideband is recovered cleanly.</p>
+  </section>
+
+  <hr>
+
+  <!-- ═══ UTILITIES ═══ -->
+  <section id="util-noise">
+    <div class="section-label">07 — Utility Functions</div>
+    <h2>func_add_noise.m — AWGN Channel</h2>
+
+    <pre><code><span class="kw">if</span> <span class="fn">exist</span>(<span class="str">'awgn'</span>, <span class="str">'file'</span>) <span class="op">==</span> <span class="num">2</span>
+    <span class="var">r</span> <span class="op">=</span> <span class="fn">awgn</span>(<span class="var">s</span>, <span class="var">snrdb</span>, <span class="str">'measured'</span>);    <span class="cmt">% Communications Toolbox</span>
+<span class="kw">else</span>
+    <span class="var">sigPow</span>   <span class="op">=</span> <span class="fn">mean</span>(<span class="fn">abs</span>(<span class="var">s</span>)<span class="op">.^</span><span class="num">2</span>);          <span class="cmt">% actual signal power</span>
+    <span class="var">noisePow</span> <span class="op">=</span> <span class="var">sigPow</span> <span class="op">/</span> (<span class="num">10</span><span class="op">^</span>(<span class="var">snrdb</span><span class="op">/</span><span class="num">10</span>)); <span class="cmt">% SNR = Ps/Pn → Pn = Ps/10^(SNR/10)</span>
+    <span class="var">r</span>        <span class="op">=</span> <span class="var">s</span> <span class="op">+</span> <span class="fn">sqrt</span>(<span class="var">noisePow</span>) <span class="op">*</span> <span class="fn">randn</span>(<span class="fn">size</span>(<span class="var">s</span>)); <span class="cmt">% add Gaussian noise</span>
+<span class="kw">end</span></code></pre>
+
+    <ul class="nice">
+      <li><code>exist('awgn','file') == 2</code> — value <code>2</code> means "it's a file/function". Value <code>0</code> means not found. This gracefully handles missing toolboxes</li>
+      <li><code>'measured'</code> — tells <code>awgn()</code> to measure actual signal power first, then compute noise relative to that. If you used <code>'dbw'</code>, it would assume unit signal power</li>
+      <li><code>randn(size(s))</code> — Gaussian random values, same shape as s. Mean=0, variance=1. Multiplied by <code>sqrt(noisePow)</code> to get correct noise power (std = sqrt(variance))</li>
+    </ul>
+  </section>
+
+  <section id="util-lpf">
+    <h2>func_lowpass.m — Butterworth LPF</h2>
+
+    <pre><code><span class="kw">function</span> <span class="var">y</span> <span class="op">=</span> <span class="fn">func_lowpass</span>(<span class="var">x</span>, <span class="var">fs</span>, <span class="var">cutoff</span>)
+    <span class="kw">if</span> <span class="var">cutoff</span> <span class="op">>=</span> <span class="var">fs</span><span class="op">/</span><span class="num">2</span>
+        <span class="var">cutoff</span> <span class="op">=</span> <span class="num">0.99</span> <span class="op">*</span> <span class="var">fs</span> <span class="op">/</span> <span class="num">2</span>;  <span class="cmt">% clamp below Nyquist</span>
+    <span class="kw">end</span>
+    [<span class="var">b</span>, <span class="var">a</span>] <span class="op">=</span> <span class="fn">butter</span>(<span class="num">5</span>, <span class="var">cutoff</span> <span class="op">/</span> (<span class="var">fs</span><span class="op">/</span><span class="num">2</span>), <span class="str">'low'</span>);  <span class="cmt">% 5th-order Butterworth</span>
+    <span class="var">y</span> <span class="op">=</span> <span class="fn">filtfilt</span>(<span class="var">b</span>, <span class="var">a</span>, <span class="var">x</span>(<span class="op">:</span>));               <span class="cmt">% zero-phase forward+backward filter</span>
+<span class="kw">end</span></code></pre>
+
+    <ul class="nice">
+      <li><code>butter(5, ...)</code> — 5th-order Butterworth filter. "Order" controls steepness of rolloff. 5th order gives -100 dB/decade = very sharp cutoff while staying numerically stable</li>
+      <li><code>cutoff / (fs/2)</code> — normalized frequency. Must be 0–1. Divides by Nyquist frequency (fs/2). If cutoff=5kHz and fs=200kHz, normalized = 5000/100000 = 0.05</li>
+      <li><code>filtfilt()</code> — applies the filter forward then backward through the signal. The backward pass cancels the phase delay of the forward pass, giving <strong>exactly zero phase shift</strong>. This is critical — you don't want your recovered signal delayed in time relative to the original</li>
+      <li><code>x(:)</code> — forces x to be a column vector regardless of how it was passed in. Defensive programming</li>
+    </ul>
+  </section>
+
+  <section id="util-normalize">
+    <h2>func_normalize.m — DC Removal &amp; Peak Scaling</h2>
+
+    <pre><code>    <span class="var">y</span>  <span class="op">=</span> <span class="var">x</span>(<span class="op">:</span>) <span class="op">-</span> <span class="fn">mean</span>(<span class="var">x</span>(<span class="op">:</span>));   <span class="cmt">% subtract mean (remove DC offset)</span>
+    <span class="var">pk</span> <span class="op">=</span> <span class="fn">max</span>(<span class="fn">abs</span>(<span class="var">y</span>));
+    <span class="kw">if</span> <span class="var">pk</span> <span class="op">></span> <span class="num">0</span>
+        <span class="var">y</span> <span class="op">=</span> <span class="var">y</span> <span class="op">/</span> <span class="var">pk</span>;            <span class="cmt">% scale to [-1, +1]</span>
+    <span class="kw">end</span></code></pre>
+
+    <p>DC offset removal prevents the mean of the signal from shifting metrics. Peak normalization puts all signals on the same [-1, +1] scale so that MSE comparisons across different modulation schemes are fair. The <code>if pk > 0</code> guard prevents division by zero if the signal is all zeros (degenerate case).</p>
+  </section>
+
+  <section id="util-align">
+    <h2>func_align.m — Pre-Comparison Alignment</h2>
+
+    <pre><code>    <span class="var">N</span>  <span class="op">=</span> <span class="fn">min</span>(<span class="fn">length</span>(<span class="var">x</span>), <span class="fn">length</span>(<span class="var">y</span>));   <span class="cmt">% trim to shorter signal</span>
+    <span class="var">xA</span> <span class="op">=</span> <span class="fn">func_normalize</span>(<span class="var">x</span>(<span class="num">1</span><span class="op">:</span><span class="var">N</span>));
+    <span class="var">yA</span> <span class="op">=</span> <span class="fn">func_normalize</span>(<span class="var">y</span>(<span class="num">1</span><span class="op">:</span><span class="var">N</span>));</code></pre>
+
+    <p>Before computing any metric, both signals must be the same length and same scale. Different demodulators can produce slightly different-length outputs due to filter edge effects. This function always ensures a fair, consistent comparison.</p>
+  </section>
+
+  <section id="util-metrics">
+    <h2>func_metrics.m — Quality Metrics</h2>
+
+    <pre><code>    <span class="var">err</span>     <span class="op">=</span> <span class="var">m</span> <span class="op">-</span> <span class="var">mhat</span>;
+    <span class="var">mseVal</span>  <span class="op">=</span> <span class="fn">mean</span>(<span class="var">err</span><span class="op">.^</span><span class="num">2</span>);         <span class="cmt">% Mean Squared Error</span>
+    <span class="var">rmseVal</span> <span class="op">=</span> <span class="fn">sqrt</span>(<span class="var">mseVal</span>);        <span class="cmt">% Root MSE — same units as signal</span>
+
+    <span class="var">C</span>       <span class="op">=</span> <span class="fn">corrcoef</span>(<span class="var">m</span>, <span class="var">mhat</span>);
+    <span class="var">corrVal</span> <span class="op">=</span> <span class="var">C</span>(<span class="num">1</span>,<span class="num">2</span>);              <span class="cmt">% Pearson correlation [−1, +1]</span>
+
+    <span class="var">outSNR</span>  <span class="op">=</span> <span class="num">10</span> <span class="op">*</span> <span class="fn">log10</span>(<span class="var">sigPow</span> <span class="op">/</span> <span class="var">noisePow</span>); <span class="cmt">% output SNR in dB</span></code></pre>
+
+    <ul class="nice">
+      <li><strong>MSE</strong> — average squared error. Lower = better reconstruction. Sensitive to large errors (squaring amplifies outliers)</li>
+      <li><strong>RMSE</strong> — square root of MSE. Back in the same units as the signal (Volts). A RMSE of 0.05 means average error is 5% of the signal range</li>
+      <li><strong>Pearson Correlation</strong> — <code>corrcoef</code> returns a 2×2 matrix; <code>C(1,2)</code> is the cross-correlation coefficient. 1.0 = perfect match, 0 = no linear relationship, −1 = inverted</li>
+      <li><strong>Output SNR</strong> — signal power / error power in dB. Complements MSE — a signal with small but correlated error has different characteristics than the same MSE with random error</li>
+    </ul>
+  </section>
+
+  <section id="util-dispatch">
+    <h2>Dispatcher Functions — func_modulate &amp; func_demodulate</h2>
+
+    <pre><code><span class="kw">function</span> [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_modulate</span>(<span class="var">scheme</span>, <span class="var">m</span>, <span class="var">p</span>)
+    <span class="kw">switch</span> <span class="fn">lower</span>(<span class="fn">strtrim</span>(<span class="var">scheme</span>))   <span class="cmt">% 'AM' → 'am', '  fm  ' → 'fm'</span>
+        <span class="kw">case</span> <span class="str">'am'</span>
+            [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_mod_am</span>(<span class="var">m</span>, <span class="var">p</span>);
+        <span class="kw">case</span> <span class="str">'fm'</span>
+            [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_mod_fm</span>(<span class="var">m</span>, <span class="var">p</span>);
+        <span class="cmt">% ... etc for all 6 schemes</span>
+    <span class="kw">end</span>
+<span class="kw">end</span></code></pre>
+
+    <p>These are <strong>router/dispatcher</strong> functions. All AI and results code calls <code>func_modulate('fm', m, p)</code> without importing scheme-specific code. <code>lower()</code> makes the scheme string lowercase, <code>strtrim()</code> removes accidental spaces. This single-point dispatch means you can add a 7th modulation scheme by adding one case here and one <code>func_mod_xxx.m</code> file — nothing else changes.</p>
+  </section>
+
+  <hr>
+
+  <!-- ═══ AI PIPELINE ═══ -->
+  <section id="ai-concept">
+    <div class="section-label">08 — AI Pipeline</div>
+    <h2>The AI Concept</h2>
+
+    <p>The neural network is a <strong>post-processing denoiser</strong>. It does not replace the conventional demodulator — it takes the already-recovered (but noise-corrupted) signal and cleans it up further.</p>
+
+    <div class="callout info">
+      <div class="callout-title">What the AI Learns</div>
+      <p>The AI learns to answer: <em>"Given 31 consecutive noisy demodulated samples, what is the true clean value at the center position?"</em> It sees local context and uses patterns in that context to suppress noise artifacts that a simple fixed filter cannot handle adaptively.</p>
+    </div>
+
+    <p>The architecture is a <strong>Multi-Layer Perceptron (MLP)</strong> — a feedforward fully-connected neural network performing regression. One model is trained per modulation scheme because each scheme produces different noise characteristics after demodulation.</p>
+  </section>
+
+  <section id="ai-windows">
+    <h2>func_make_windows.m — Sliding Window Feature Builder</h2>
+
+    <pre><code>    <span class="var">halfW</span>  <span class="op">=</span> <span class="fn">floor</span>(<span class="var">W</span> <span class="op">/</span> <span class="num">2</span>);   <span class="cmt">% = 15 for W=31</span>
+
+    <span class="cmt">% Edge padding (replicate boundary values)</span>
+    <span class="var">padded</span> <span class="op">=</span> [<span class="fn">repmat</span>(<span class="var">noisySig</span>(<span class="num">1</span>),   <span class="var">halfW</span>, <span class="num">1</span>);
+              <span class="var">noisySig</span>;
+              <span class="fn">repmat</span>(<span class="var">noisySig</span>(<span class="kw">end</span>), <span class="var">halfW</span>, <span class="num">1</span>)];
+
+    <span class="cmt">% Vectorised index matrix — no for-loop</span>
+    <span class="var">iRow</span> <span class="op">=</span> (<span class="num">1</span><span class="op">:</span><span class="var">N</span>)<span class="op">.'</span>;       <span class="cmt">% [N×1] column of start indices</span>
+    <span class="var">iCol</span> <span class="op">=</span> <span class="num">0</span><span class="op">:</span>(<span class="var">W</span><span class="op">-</span><span class="num">1</span>);       <span class="cmt">% [1×W] row of offsets  0,1,...,30</span>
+    <span class="var">idx</span>  <span class="op">=</span> <span class="var">iRow</span> <span class="op">+</span> <span class="var">iCol</span>;  <span class="cmt">% [N×W] broadcasting: each row is a window</span>
+
+    <span class="var">X</span> <span class="op">=</span> <span class="var">padded</span>(<span class="var">idx</span>);     <span class="cmt">% [N×W] all windows simultaneously</span>
+    <span class="var">Y</span> <span class="op">=</span> <span class="var">cleanSig</span>;        <span class="cmt">% [N×1] clean target at each center</span></code></pre>
+
+    <ul class="nice">
+      <li><strong>Why W must be odd:</strong> ensures a unique, well-defined center sample. W=31 → center at position 16 (1-indexed)</li>
+      <li><strong>Edge replication:</strong> at the very first sample, we don't have 15 samples before it. We replicate the first sample 15 times. Better alternatives: zero-padding, mirror-padding — but this works well enough</li>
+      <li><strong>Broadcasting:</strong> <code>iRow</code> is [N×1], <code>iCol</code> is [1×W]. Adding them creates [N×W] via broadcast rules. <code>idx(i,j)</code> = i + (j-1) = index of j-th window element for window centered on sample i</li>
+      <li><strong>Why no for-loop:</strong> MATLAB is vectorized — matrix operations are executed in optimized C under the hood. This is 10–100x faster than looping in MATLAB script</li>
+    </ul>
+  </section>
+
+  <section id="ai-dataset">
+    <h2>run_generate_dataset.m — Training Data Generation</h2>
+
+    <pre><code><span class="fn">rng</span>(<span class="num">42</span>);   <span class="cmt">% fix random seed for reproducibility</span>
+
+<span class="kw">for</span> <span class="var">n</span> <span class="op">=</span> <span class="num">1</span><span class="op">:</span><span class="var">numSignals</span>
+    <span class="cmt">% Randomise message parameters</span>
+    <span class="var">pSig</span>.fm  <span class="op">=</span> <span class="var">p</span>.aiFmRange(<span class="num">1</span>) <span class="op">+</span> <span class="fn">diff</span>(<span class="var">p</span>.aiFmRange) <span class="op">*</span> <span class="fn">rand</span>();  <span class="cmt">% 500–2000 Hz</span>
+    <span class="var">pSig</span>.Am  <span class="op">=</span> <span class="var">p</span>.aiAmRange(<span class="num">1</span>)  <span class="op">+</span> <span class="fn">diff</span>(<span class="var">p</span>.aiAmRange)  <span class="op">*</span> <span class="fn">rand</span>();  <span class="cmt">% 0.4–1.0</span>
+    <span class="var">phi</span>      <span class="op">=</span> <span class="num">2</span><span class="op">*</span>pi <span class="op">*</span> <span class="fn">rand</span>();   <span class="cmt">% random starting phase</span>
+    <span class="var">snrdb</span>    <span class="op">=</span> <span class="num">20</span> <span class="op">*</span> <span class="fn">rand</span>();    <span class="cmt">% continuous uniform [0, 20] dB</span>
+
+    <span class="cmt">% 30% chance of two-tone message (more realistic)</span>
+    <span class="kw">if</span> <span class="fn">rand</span>() <span class="op"><</span> <span class="num">0.30</span>
+        <span class="var">m</span> <span class="op">=</span> <span class="var">Am1</span><span class="op">*</span><span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">fm1</span><span class="op">*</span><span class="var">t</span> <span class="op">+</span> <span class="var">phi1</span>) <span class="op">+</span> <span class="var">Am2</span><span class="op">*</span><span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">fm2</span><span class="op">*</span><span class="var">t</span> <span class="op">+</span> <span class="var">phi2</span>);
+    <span class="kw">else</span>
+        <span class="var">m</span> <span class="op">=</span> <span class="var">pSig</span>.Am <span class="op">*</span> <span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>pi<span class="op">*</span><span class="var">pSig</span>.fm<span class="op">*</span><span class="var">t</span> <span class="op">+</span> <span class="var">phi</span>);
+    <span class="kw">end</span>
+
+    <span class="cmt">% Full signal chain</span>
+    [<span class="var">s</span>, <span class="var">meta</span>] <span class="op">=</span> <span class="fn">func_modulate</span>(<span class="var">scheme</span>, <span class="var">m</span>, <span class="var">pSig</span>);
+    <span class="var">r</span>         <span class="op">=</span> <span class="fn">func_add_noise</span>(<span class="var">s</span>, <span class="var">snrdb</span>);
+    <span class="var">mhat</span>      <span class="op">=</span> <span class="fn">func_demodulate</span>(<span class="var">scheme</span>, <span class="var">r</span>, <span class="var">pSig</span>, <span class="var">meta</span>);
+    [<span class="var">Xn</span>, <span class="var">Yn</span>] <span class="op">=</span> <span class="fn">func_make_windows</span>(<span class="var">mhat</span>, <span class="fn">func_normalize</span>(<span class="var">m</span>), <span class="var">W</span>);
+<span class="kw">end</span>
+
+<span class="cmt">% Global shuffle — breaks ordering bias</span>
+<span class="var">idx</span> <span class="op">=</span> <span class="fn">randperm</span>(<span class="fn">size</span>(<span class="var">X</span>,<span class="num">1</span>));
+<span class="var">X</span>   <span class="op">=</span> <span class="var">X</span>(<span class="var">idx</span>, <span class="op">:</span>);
+<span class="var">Y</span>   <span class="op">=</span> <span class="var">Y</span>(<span class="var">idx</span>);</code></pre>
+
+    <ul class="nice">
+      <li><code>rng(42)</code> — reproducibility. The "42" is arbitrary but fixed. Every run generates identical training data</li>
+      <li><code>20 * rand()</code> — SNR chosen uniformly between 0 and 20 dB (continuous, not discrete). The AI encounters all noise levels during training</li>
+      <li><code>single(Xn)</code> — 32-bit float instead of 64-bit double. 200 signals × 4000 samples × 31 features = 24.8M values. Single saves 100 MB of RAM</li>
+      <li><code>randperm()</code> — random permutation of indices. Shuffling ensures mini-batches during training contain diverse samples, preventing the network from learning sequential patterns</li>
+    </ul>
+  </section>
+
+  <section id="ai-train">
+    <h2>run_train_ai.m — Training the Network</h2>
+
+    <h3>// 70/15/15 Data Split</h3>
+    <pre><code>    <span class="var">nTrain</span>   <span class="op">=</span> <span class="fn">round</span>(<span class="num">0.70</span> <span class="op">*</span> <span class="var">Ntotal</span>);  <span class="cmt">% 70% — updates model weights</span>
+    <span class="var">nVal</span>     <span class="op">=</span> <span class="fn">round</span>(<span class="num">0.15</span> <span class="op">*</span> <span class="var">Ntotal</span>);  <span class="cmt">% 15% — monitors overfitting, triggers early stop</span>
+    <span class="cmt">% remaining 15% — XTest/YTest — never used during training</span></code></pre>
+
+    <div class="callout info">
+      <div class="callout-title">Why three splits?</div>
+      <p><strong>Train set:</strong> the only data used to adjust weights via backpropagation. <strong>Validation set:</strong> seen during training but never updates weights — used to monitor when the model starts overfitting (val loss starts increasing while train loss still decreasing). <strong>Test set:</strong> completely withheld until the very end — gives an honest, unbiased estimate of real-world performance.</p>
+    </div>
+  </section>
+
+  <section id="ai-arch">
+    <h2>Network Architecture — Deep Explanation</h2>
+
+    <pre><code>    <span class="var">layers</span> <span class="op">=</span> [ ...
+        <span class="fn">featureInputLayer</span>(<span class="num">31</span>, <span class="str">'Normalization'</span>,<span class="str">'zscore'</span>)  <span class="cmt">% standardize input</span>
+        <span class="fn">fullyConnectedLayer</span>(<span class="num">128</span>)                          <span class="cmt">% 31×128 = 4k weights</span>
+        <span class="fn">batchNormalizationLayer</span>()                         <span class="cmt">% stabilize activations</span>
+        <span class="fn">reluLayer</span>()                                       <span class="cmt">% nonlinearity</span>
+        <span class="fn">dropoutLayer</span>(<span class="num">0.30</span>)                               <span class="cmt">% 30% dropout</span>
+        <span class="fn">fullyConnectedLayer</span>(<span class="num">64</span>)   <span class="cmt">% ← 128×64 = 8k weights</span>
+        <span class="fn">batchNormalizationLayer</span>()
+        <span class="fn">reluLayer</span>()
+        <span class="fn">dropoutLayer</span>(<span class="num">0.20</span>)
+        <span class="fn">fullyConnectedLayer</span>(<span class="num">32</span>)   <span class="cmt">% ← 64×32 = 2k weights</span>
+        <span class="fn">batchNormalizationLayer</span>()
+        <span class="fn">reluLayer</span>()
+        <span class="fn">fullyConnectedLayer</span>(<span class="num">1</span>)    <span class="cmt">% single output: predicted clean sample</span>
+        <span class="fn">regressionLayer</span>() ];      <span class="cmt">% MSE loss function for regression</span></code></pre>
+
+    <table>
+      <thead><tr><th>Layer</th><th>Purpose</th><th>Key Detail</th></tr></thead>
+      <tbody>
+        <tr><td>featureInputLayer</td><td>Entry point</td><td><code>zscore</code> normalization auto-applied to every batch</td></tr>
+        <tr><td>fullyConnectedLayer(128)</td><td>Learn complex patterns</td><td>Every input connects to every neuron. 31→128→64→32→1</td></tr>
+        <tr><td>batchNormalizationLayer</td><td>Stabilize training</td><td>Normalizes activations across each mini-batch — prevents gradient explosion/vanishing</td></tr>
+        <tr><td>reluLayer</td><td>Nonlinearity</td><td>f(x) = max(0, x). Without this, stacked FC layers are mathematically equivalent to one FC layer</td></tr>
+        <tr><td>dropoutLayer(0.3)</td><td>Prevent overfitting</td><td>Randomly zeros 30% of activations during training only. Forces redundant representations</td></tr>
+        <tr><td>regressionLayer</td><td>Define loss</td><td>Uses half-MSE loss. Tells MATLAB this is regression, not classification</td></tr>
+      </tbody>
+    </table>
+
+    <h3>// Training Options</h3>
+    <pre><code>    <span class="var">opts</span> <span class="op">=</span> <span class="fn">trainingOptions</span>(<span class="str">'adam'</span>, ...
+        <span class="str">'MaxEpochs'</span>,             <span class="num">60</span>,    <span class="cmt">% max 60 full passes through data</span>
+        <span class="str">'MiniBatchSize'</span>,         <span class="num">1024</span>,  <span class="cmt">% update after 1024 samples</span>
+        <span class="str">'InitialLearnRate'</span>,      <span class="num">1e-3</span>, <span class="cmt">% Adam step size</span>
+        <span class="str">'LearnRateDropPeriod'</span>,   <span class="num">20</span>,   <span class="cmt">% every 20 epochs...</span>
+        <span class="str">'LearnRateDropFactor'</span>,   <span class="num">0.5</span>, <span class="cmt">% ...halve the learning rate</span>
+        <span class="str">'L2Regularization'</span>,      <span class="num">1e-4</span>,<span class="cmt">% weight decay penalty</span>
+        <span class="str">'GradientThreshold'</span>,     <span class="num">1.0</span>, <span class="cmt">% clip gradients > 1.0</span>
+        <span class="str">'ValidationPatience'</span>,    <span class="num">10</span>); <span class="cmt">% stop if val loss flat for 10 checks</span></code></pre>
+
+    <ul class="nice">
+      <li><strong>Adam optimizer</strong> — adaptive learning rates per parameter, combines momentum (memory of past gradients) and RMSProp (scales by gradient magnitude history). Best default optimizer for deep learning</li>
+      <li><strong>Learning rate schedule</strong> — epoch 1–20: lr=0.001, epoch 21–40: lr=0.0005, epoch 41–60: lr=0.00025. Start big to explore, shrink to fine-tune</li>
+      <li><strong>Gradient clipping</strong> — if any gradient exceeds 1.0, it's scaled down. Prevents sudden huge weight updates that destabilize training</li>
+      <li><strong>Early stopping (ValidationPatience=10)</strong> — if validation loss doesn't improve for 10 consecutive validation checks (every 100 batches), stop training. Returns the model from the best validation epoch, not the final epoch</li>
+    </ul>
+  </section>
+
+  <section id="ai-test">
+    <h2>run_test_ai.m — Evaluation Pipeline</h2>
+
+    <pre><code>    <span class="cmt">% Deliberate test signal — different from training distribution</span>
+    <span class="var">pTest</span>.fm <span class="op">=</span> <span class="num">1250</span>;   <span class="cmt">% Hz — fixed, mid-range</span>
+    <span class="var">pTest</span>.Am <span class="op">=</span> <span class="num">0.75</span>;  <span class="cmt">% amplitude</span>
+    <span class="var">phi</span>      <span class="op">=</span> pi<span class="op">/</span><span class="num">5</span>;  <span class="cmt">% phase = 36 degrees</span>
+
+    <span class="cmt">% Conventional output → AI input → AI output</span>
+    [<span class="var">Xsig</span>, <span class="op">~</span>] <span class="op">=</span> <span class="fn">func_make_windows</span>(<span class="var">mhat_conv</span>, <span class="fn">func_normalize</span>(<span class="var">m</span>), <span class="var">W</span>);
+    <span class="var">mhat_ai</span>  <span class="op">=</span> <span class="fn">func_predict</span>(<span class="var">AiModel</span>, <span class="var">Xsig</span>);
+
+    <span class="var">pct</span> <span class="op">=</span> <span class="num">100</span><span class="op">*</span>(<span class="var">convMetrics</span>.mse <span class="op">-</span> <span class="var">aiMetrics</span>.mse) <span class="op">/</span> <span class="var">convMetrics</span>.mse;</code></pre>
+
+    <p>The test signal uses fm=1250 Hz — deliberately not seen during training (which randomized 500–2000 Hz). This checks generalization. <code>pct</code> is the MSE reduction percentage: positive = AI is better, negative = AI is worse than conventional (the PM problem).</p>
+  </section>
+
+  <section id="ai-predict">
+    <h2>func_predict.m — Universal Prediction Wrapper</h2>
+
+    <pre><code>    <span class="kw">switch</span> <span class="fn">lower</span>(<span class="var">AiModel</span>.type)
+        <span class="kw">case</span> <span class="str">'trainnet'</span>    <span class="cmt">% Deep Learning Toolbox (GPU capable)</span>
+            <span class="var">yPred</span> <span class="op">=</span> <span class="fn">predict</span>(<span class="var">AiModel</span>.model, <span class="var">X</span>, <span class="str">'MiniBatchSize'</span>, <span class="num">2048</span>);
+        <span class="kw">case</span> <span class="str">'fitrnet'</span>    <span class="cmt">% Stats & ML Toolbox (CPU)</span>
+            <span class="var">yPred</span> <span class="op">=</span> <span class="fn">predict</span>(<span class="var">AiModel</span>.model, <span class="var">X</span>);
+        <span class="kw">case</span> <span class="str">'fitnet'</span>     <span class="cmt">% Older Deep Learning Toolbox API</span>
+            <span class="var">yPred</span> <span class="op">=</span> <span class="var">AiModel</span>.model(<span class="var">X</span><span class="op">.'</span>)<span class="op">.'</span>;  <span class="cmt">% fitnet expects [features × samples]</span>
+    <span class="kw">end</span></code></pre>
+
+    <p>Hides the API differences between MATLAB toolboxes. Callers never need to know which backend was used. Note the <code>fitnet</code> transpositions: <code>X.'</code> converts [N×W] to [W×N] for the older API, then <code>.'</code> converts the output back.</p>
+  </section>
+
+  <hr>
+
+  <!-- ═══ PM PROBLEM ═══ -->
+  <section id="pm-problem">
+    <div class="pm-problem-header">
+      <div class="section-label" style="margin-bottom:10px;">09 — Root Cause Analysis</div>
+      <h2>⚠ Why PM AI Performs Worse Than Conventional</h2>
+      <p style="color:var(--text-dim); font-size:15px;">Your hypothesis is correct. Phase wrapping and MSE as the primary loss function are both major contributors — but there are more layers to the problem.</p>
+    </div>
+
+    <p>When <code>run_test_ai.m</code> reports a negative <code>pct</code> value for PM, it means the AI-enhanced output is <em>further from the original signal</em> than the conventional output. This is not a training bug — it is a fundamental mismatch between what PM demodulation produces and what an MSE-trained sliding-window MLP is suited to learn.</p>
+  </section>
+
+  <section id="pm-root">
+    <div class="section-label">09.1 — Root Causes</div>
+    <h2>The Four Root Causes</h2>
+
+    <h3>// Cause 1: Phase Wrapping Creates Catastrophic Artifacts</h3>
+
+    <p>The PM demodulator uses <code>unwrap(angle(hilbert(r)))</code>. The <code>angle()</code> function is bounded to [−π, +π]. At noisy phase boundaries — where the true phase is near ±π — a small noise perturbation can flip the apparent phase by ±2π. <code>unwrap()</code> tries to remove these jumps, but in high noise conditions it often fails or over-corrects.</p>
+
+    <div class="callout danger">
+      <div class="callout-title">The Wrapping Problem in Numbers</div>
+      <p>With kp = 2.0 rad, peak message amplitude = 1.0, the total phase excursion is ±2.0 rad. π ≈ 3.14. So the message phase swings to 64% of the wrapping boundary. In noisy conditions (SNR = 5 dB), the noise standard deviation can easily push instantaneous phase past ±π. When <code>unwrap()</code> misidentifies a real phase trajectory vs a wrapping event, the recovered signal gets a large discontinuous spike — a sample error of ~2π ÷ kp = ~3.14 in signal units, far worse than typical Gaussian noise.</p>
+    </div>
+
+    <p>These phase-wrap artifacts appear as <strong>sharp, isolated spikes</strong> in the conventional PM demodulated signal. Crucially, they have completely different characteristics from the noise in other modulation schemes (which produces smooth, correlated errors).</p>
+
+    <h3>// Cause 2: MSE Loss Function Punishes the Wrong Thing</h3>
+
+    <p>Your instinct is exactly right. The network minimizes MSE during training:</p>
+    <div class="formula">
+      <span class="label">MSE Loss</span>
+      <span class="eq">L = (1/N) × Σ [ŷᵢ − yᵢ]²</span>
+    </div>
+
+    <p>MSE penalizes large errors quadratically. A single spike with error = 3.14 contributes <code>3.14² = 9.86</code> to the loss. The network's optimal strategy for minimizing expected MSE in the presence of occasional huge spikes is to <strong>average toward the expected value</strong> — which is often near zero (the mean of the signal). This causes the network to <em>regress to the mean</em> near phase-wrap events: it smooths them away, but it also smooths away the legitimate signal, producing a damped, blurred version with <em>higher</em> MSE than just keeping the conventional output.</p>
+
+    <h3>// Cause 3: Local Context Window Cannot Detect Global Phase Ambiguity</h3>
+
+    <p>The network sees 31 samples. Phase wrapping is a <strong>global ambiguity</strong> — knowing that the current local neighborhood looks "spiky" is not enough information to decide whether the true underlying signal is (a) a low-value sample, (b) a high-value sample at the opposite phase, or (c) a genuine spike. The window size is far too small to resolve this ambiguity; you'd need to look at the entire signal trajectory.</p>
+
+    <h3>// Cause 4: Training Distribution Mismatch for Phase Errors</h3>
+
+    <p>During dataset generation, SNR is uniformly sampled from [0, 20] dB. Many training signals are at high SNR (15–20 dB) where phase wrapping rarely occurs. The network trains mostly on samples where PM demodulation works well. At low SNR (the interesting regime where AI should help most), the network has seen relatively few examples of catastrophic phase-wrap spikes — and learns a poor strategy for them.</p>
+
+    <div class="callout warning">
+      <div class="callout-title">Summary of the PM AI Problem</div>
+      <p>The PM demodulator produces two qualitatively different types of error: (1) smooth Gaussian noise from channel AWGN — which the AI handles well — and (2) catastrophic phase-wrap spikes — which are rare, large, and look nothing like Gaussian noise. The MSE-optimized network learns to over-smooth to compromise between these two regimes, making performance <em>worse</em> than simply keeping the conventional output which at least preserves the correct signal shape between spikes.</p>
+    </div>
+  </section>
+
+  <section id="pm-fixes">
+    <div class="section-label">09.2 — Proposed Fixes</div>
+    <h2>✦ Five Proposed Fixes</h2>
+
+    <div class="fix-card">
+      <div class="fix-number">Fix 01 — Highest Impact</div>
+      <h3>Switch Loss Function: MSE → Huber Loss</h3>
+      <p>Huber loss behaves like MSE for small errors (smooth gradients) but like MAE (Mean Absolute Error) for large errors (clipping the gradient). This prevents the network from over-weighting catastrophic phase-wrap spikes during training. The transition point δ (typically 0.5–1.0) determines what counts as "large". This directly addresses your MSE hypothesis and is the single highest-impact change.</p>
+      <div style="margin-top:12px;">
+        <span class="badge amber">Primary Fix</span>
+        <span class="badge green">Easy to Implement</span>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-number">Fix 02 — High Impact</div>
+      <h3>Phase-Unwrapped Training Targets — Train in Phase Domain</h3>
+      <p>Instead of training the AI on normalized amplitude samples, train it on the raw unwrapped phase signal. The AI learns to correct phase-domain errors (smoother, more predictable) rather than amplitude-domain errors that have been distorted by nonlinear phase extraction. The output is converted back to amplitude post-prediction. This removes the phase→amplitude nonlinearity from the learning problem.</p>
+      <div style="margin-top:12px;">
+        <span class="badge amber">High Impact</span>
+        <span class="badge blue">Domain Redesign</span>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-number">Fix 03 — Medium Impact</div>
+      <h3>Spike Detection + Gating: Hybrid Correction Strategy</h3>
+      <p>Add a pre-processing step that detects probable phase-wrap artifacts using a simple threshold on the derivative of the conventional demodulated signal (<code>|diff(mhat)| > threshold</code>). At detected spike locations, replace the conventional output with an interpolated value from neighboring clean samples. Feed this already-cleaned signal to the AI as context. The AI then corrects only the smooth Gaussian noise — the task it's actually good at.</p>
+      <div style="margin-top:12px;">
+        <span class="badge amber">Medium Impact</span>
+        <span class="badge purple">Hybrid Approach</span>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-number">Fix 04 — Medium Impact</div>
+      <h3>Larger Context Window for PM Only</h3>
+      <p>Increase <code>aiWindowLength</code> specifically for PM (e.g., 127 samples instead of 31). With a larger window, the network can see the signal trajectory before and after a phase-wrap event and make a more informed decision about the true signal shape. This gives the network enough context to identify "this spike is a wrapping artifact because the signal was smoothly changing before and after it."</p>
+      <div style="margin-top:12px;">
+        <span class="badge blue">Medium Impact</span>
+        <span class="badge green">Easy to Implement</span>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-number">Fix 05 — Systemic Improvement</div>
+      <h3>Bias Training Distribution Toward Low-SNR &amp; Phase-Wrap Cases</h3>
+      <p>Change dataset generation so that 40% of training signals are at SNR ≤ 5 dB (instead of uniform [0,20] dB). Additionally, deliberately generate some signals where the message amplitude is high enough (Am close to 1.0, kp = 2.0) to nearly guarantee phase-wrap events. This gives the network much more exposure to the hard cases, improving its strategy for them.</p>
+      <div style="margin-top:12px;">
+        <span class="badge purple">Systemic Fix</span>
+        <span class="badge amber">Data-Level</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pm-code">
+    <div class="section-label">09.3 — Fix Implementation</div>
+    <h2>Fix Code Examples</h2>
+
+    <h3>// Fix 1: Huber Loss Layer (Replace regressionLayer)</h3>
+    <pre><code><span class="cmt">% In run_train_ai.m, replace regressionLayer with a custom Huber loss.</span>
+<span class="cmt">% Works in Deep Learning Toolbox R2022b+ via custom layer or mse+clip trick.</span>
+
+<span class="cmt">% --- Method A: Custom Huber layer (R2022b+) ---</span>
+<span class="cmt">% Create huberRegressionLayer.m in the project:</span>
+<span class="kw">classdef</span> <span class="fn">huberRegressionLayer</span> <span class="op"><</span> nnet.layer.RegressionLayer
+    <span class="kw">properties</span>
+        <span class="var">Delta</span> <span class="op">=</span> <span class="num">0.5</span>;   <span class="cmt">% transition point between L1 and L2</span>
+    <span class="kw">end</span>
+    <span class="kw">methods</span>
+        <span class="kw">function</span> <span class="var">loss</span> <span class="op">=</span> <span class="fn">forwardLoss</span>(<span class="var">layer</span>, <span class="var">Y</span>, <span class="var">T</span>)
+            <span class="var">e</span>    <span class="op">=</span> <span class="fn">abs</span>(<span class="var">Y</span> <span class="op">-</span> <span class="var">T</span>);
+            <span class="var">d</span>    <span class="op">=</span> <span class="var">layer</span>.Delta;
+            <span class="cmt">% MSE regime for small errors, MAE regime for large ones</span>
+            <span class="var">loss</span> <span class="op">=</span> <span class="fn">mean</span>(<span class="fn">ifelse</span>(<span class="var">e</span> <span class="op"><=</span> <span class="var">d</span>, <span class="num">0.5</span><span class="op">*</span><span class="var">e</span><span class="op">.^</span><span class="num">2</span>, <span class="var">d</span><span class="op">*</span>(<span class="var">e</span><span class="op">-</span><span class="num">0.5</span><span class="op">*</span><span class="var">d</span>)));
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+<span class="kw">end</span>
+
+<span class="cmt">% Then in layers array, replace regressionLayer() with:</span>
+<span class="fn">huberRegressionLayer</span>(<span class="str">'output'</span>)</code></pre>
+
+    <h3>// Fix 2: Reduce kp to Prevent Wrapping (Quickest Fix)</h3>
+    <pre><code><span class="cmt">% In func_params.m — reduce PM phase deviation to avoid wrapping:</span>
+<span class="var">p</span>.kp <span class="op">=</span> <span class="num">1.0</span>;   <span class="cmt">% was 2.0. Max phase excursion now ±1.0 rad (safe zone)</span>
+
+<span class="cmt">% With kp=1.0, phase never exceeds 1.0 rad which is well below π≈3.14.</span>
+<span class="cmt">% This eliminates wrapping artifacts entirely at the cost of reduced</span>
+<span class="cmt">% phase sensitivity (lower modulation efficiency).</span></code></pre>
+
+    <h3>// Fix 3: Spike Detection Pre-Processing</h3>
+    <pre><code><span class="kw">function</span> <span class="var">mhat_clean</span> <span class="op">=</span> <span class="fn">func_despike_pm</span>(<span class="var">mhat</span>, <span class="var">threshold</span>)
+<span class="cmt">%FUNC_DESPIKE_PM  Remove PM phase-wrap spikes before AI processing.</span>
+<span class="cmt">%   threshold: e.g. 3.0 — flag where |derivative| > threshold</span>
+
+    <span class="kw">if</span> <span class="var">nargin</span> <span class="op"><</span> <span class="num">2</span>, <span class="var">threshold</span> <span class="op">=</span> <span class="num">3.0</span>; <span class="kw">end</span>
+
+    <span class="var">mhat_clean</span> <span class="op">=</span> <span class="var">mhat</span>(<span class="op">:</span>);
+    <span class="var">N</span>          <span class="op">=</span> <span class="fn">length</span>(<span class="var">mhat_clean</span>);
+
+    <span class="cmt">% Detect sharp transitions characteristic of phase wraps</span>
+    <span class="var">d</span>       <span class="op">=</span> [<span class="num">0</span>; <span class="fn">diff</span>(<span class="var">mhat_clean</span>); <span class="num">0</span>];
+    <span class="var">spikes</span>  <span class="op">=</span> <span class="fn">find</span>(<span class="fn">abs</span>(<span class="var">d</span>) <span class="op">></span> <span class="var">threshold</span>);
+
+    <span class="cmt">% Replace spike samples with linear interpolation from neighbors</span>
+    <span class="kw">for</span> <span class="var">k</span> <span class="op">=</span> <span class="var">spikes</span>(<span class="op">:</span>)<span class="op">.'</span>
+        <span class="var">left</span>  <span class="op">=</span> <span class="fn">max</span>(<span class="num">1</span>,   <span class="var">k</span><span class="op">-</span><span class="num">2</span>);
+        <span class="var">right</span> <span class="op">=</span> <span class="fn">min</span>(<span class="var">N</span>, <span class="var">k</span><span class="op">+</span><span class="num">2</span>);
+        <span class="var">mhat_clean</span>(<span class="var">k</span>) <span class="op">=</span> (<span class="var">mhat_clean</span>(<span class="var">left</span>) <span class="op">+</span> <span class="var">mhat_clean</span>(<span class="var">right</span>)) <span class="op">/</span> <span class="num">2</span>;
+    <span class="kw">end</span>
+<span class="kw">end</span>
+
+<span class="cmt">% Usage in run_test_ai.m (PM only):</span>
+<span class="kw">if</span> <span class="fn">strcmp</span>(<span class="var">scheme</span>, <span class="str">'pm'</span>)
+    <span class="var">mhat_conv</span> <span class="op">=</span> <span class="fn">func_despike_pm</span>(<span class="var">mhat_conv</span>, <span class="num">3.0</span>);
+<span class="kw">end</span>
+[<span class="var">Xsig</span>, <span class="op">~</span>] <span class="op">=</span> <span class="fn">func_make_windows</span>(<span class="var">mhat_conv</span>, <span class="fn">func_normalize</span>(<span class="var">m</span>), <span class="var">W</span>);
+<span class="var">mhat_ai</span>   <span class="op">=</span> <span class="fn">func_predict</span>(<span class="var">AiModel</span>, <span class="var">Xsig</span>);</code></pre>
+
+    <h3>// Fix 4: Biased Low-SNR Training for PM</h3>
+    <pre><code><span class="cmt">% In run_generate_dataset.m, add PM-specific SNR bias:</span>
+<span class="kw">if</span> <span class="fn">strcmp</span>(<span class="var">scheme</span>, <span class="str">'pm'</span>)
+    <span class="cmt">% 50% chance of low-SNR signal for PM to expose more wrap events</span>
+    <span class="kw">if</span> <span class="fn">rand</span>() <span class="op"><</span> <span class="num">0.50</span>
+        <span class="var">snrdb</span> <span class="op">=</span> <span class="num">8</span> <span class="op">*</span> <span class="fn">rand</span>();    <span class="cmt">% [0, 8] dB — low SNR regime</span>
+    <span class="kw">else</span>
+        <span class="var">snrdb</span> <span class="op">=</span> <span class="num">8</span> <span class="op">+</span> <span class="num">12</span> <span class="op">*</span> <span class="fn">rand</span>(); <span class="cmt">% [8, 20] dB — normal regime</span>
+    <span class="kw">end</span>
+<span class="kw">else</span>
+    <span class="var">snrdb</span> <span class="op">=</span> <span class="num">20</span> <span class="op">*</span> <span class="fn">rand</span>();   <span class="cmt">% original: uniform [0,20] for all others</span>
+<span class="kw">end</span></code></pre>
+
+    <h3>// Fix 5: PM-Specific Wider Window</h3>
+    <pre><code><span class="cmt">% In run_generate_dataset.m and run_train_ai.m, use per-scheme window:</span>
+<span class="kw">if</span> <span class="fn">strcmp</span>(<span class="var">scheme</span>, <span class="str">'pm'</span>)
+    <span class="var">W</span> <span class="op">=</span> <span class="num">127</span>;   <span class="cmt">% 4x wider than default 31 — covers ~0.63ms at 200kHz</span>
+<span class="kw">else</span>
+    <span class="var">W</span> <span class="op">=</span> <span class="var">p</span>.aiWindowLength;  <span class="cmt">% 31 for all other schemes</span>
+<span class="kw">end</span>
+
+<span class="cmt">% Note: also update the network input size accordingly:</span>
+<span class="fn">featureInputLayer</span>(<span class="var">W</span>, <span class="str">'Normalization'</span>, <span class="str">'zscore'</span>)  <span class="cmt">% was numFeatures=31</span></code></pre>
+
+    <div class="callout success">
+      <div class="callout-title">Recommended Implementation Order</div>
+      <p><strong>Step 1 (quickest test):</strong> Reduce kp from 2.0 to 1.0 in func_params.m and retrain. This alone will likely show AI improvement on PM.<br><br><strong>Step 2:</strong> Add the spike detection pre-processing (func_despike_pm) — this is a 20-line function that can be tested immediately with existing models.<br><br><strong>Step 3:</strong> Switch to Huber loss if your MATLAB version supports custom layers. This is the most principled fix and addresses the root MSE problem.<br><br><strong>Step 4:</strong> Combine biased training distribution with wider window for PM. Retrain with all fixes together for best results.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══ RESULTS VIEWER ═══ -->
+  <section id="results">
+    <div class="section-label">10 — Results</div>
+    <h2>run_view_results.m — Master Results Viewer</h2>
+
+    <p>This script reads all saved <code>.mat</code> files from the <code>results/</code> folder and generates publication-quality figures in three parts.</p>
+
+    <table>
+      <thead><tr><th>Part</th><th>Content</th><th>Required Files</th></tr></thead>
+      <tbody>
+        <tr><td>Part 1</td><td>4-panel signal chain + SNR sweep for each conventional scheme</td><td>conv_am.mat … conv_vsb.mat</td></tr>
+        <tr><td>Part 2</td><td>AI vs conventional time-domain + SNR sweep comparison per scheme</td><td>ai_am.mat … ai_vsb.mat</td></tr>
+        <tr><td>Part 3</td><td>All-scheme MSE bar chart + AI improvement bar chart</td><td>All ai_*.mat files</td></tr>
+      </tbody>
+    </table>
+
+    <h3>// Key Plot Commands Explained</h3>
+    <pre><code><span class="cmt">% 4-panel subplot layout</span>
+<span class="fn">subplot</span>(<span class="num">4</span>,<span class="num">1</span>,<span class="num">1</span>);   <span class="cmt">% grid: 4 rows, 1 column, panel 1 (message)</span>
+<span class="fn">subplot</span>(<span class="num">4</span>,<span class="num">1</span>,<span class="num">4</span>);   <span class="cmt">% panel 4 (recovered signal overlay)</span>
+
+<span class="cmt">% Log scale Y-axis for MSE (spans orders of magnitude)</span>
+<span class="fn">semilogy</span>(<span class="var">snrList</span>, <span class="var">mseConv</span>, <span class="str">'-o'</span>, ...);
+
+<span class="cmt">% sgtitle = "super title" spanning all subplots</span>
+<span class="fn">sgtitle</span>(<span class="fn">sprintf</span>(<span class="str">'%s — AI vs Conv | SNR=%d dB'</span>, <span class="fn">upper</span>(<span class="var">scheme</span>), <span class="var">testSNR</span>));
+
+<span class="cmt">% Grouped bar chart for AI vs conventional comparison</span>
+<span class="var">b</span> <span class="op">=</span> <span class="fn">bar</span>(<span class="var">x</span>, [<span class="var">ai_mse_conv</span>(<span class="var">valid</span>)<span class="op">'</span>, <span class="var">ai_mse_ai</span>(<span class="var">valid</span>)<span class="op">'</span>]);
+<span class="var">b</span>(<span class="num">1</span>).FaceColor <span class="op">=</span> [<span class="num">0.84</span> <span class="num">0.37</span> <span class="num">0.01</span>]; <span class="cmt">% orange for conventional</span>
+<span class="var">b</span>(<span class="num">2</span>).FaceColor <span class="op">=</span> [<span class="num">0.17</span> <span class="num">0.63</span> <span class="num">0.17</span>]; <span class="cmt">% green for AI</span></code></pre>
+
+  </section>
+
+  <footer>
+    CommSysProject Documentation &nbsp;·&nbsp; MATLAB / Simulink / Deep Learning Toolbox
+    &nbsp;·&nbsp; Generated 2026
+  </footer>
+
+</main>
+
+<script>
+  // Active nav link tracking
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('#sidebar a[href^="#"]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`#sidebar a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Close sidebar on link click (mobile)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
